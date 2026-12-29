@@ -1,0 +1,7 @@
+Creating a Windows Service app in Python app that will wake up every so often and archive files older than n date. It will create a zip file per month, based on the file's create date. Would this be feasible to do in Python?
+
+Config:
+	WakeUpInterval HHMMSS
+	ListOfDirsToArchive
+		DirPath, ArchiveAfterDays, ArchiveSubDirs
+	

@@ -1,0 +1,29 @@
+# File Archiver Service Configuration
+
+[service]
+interval_minutes = 30
+
+[database]
+connection_string = "DRIVER={ODBC Driver 17 for SQL Server};SERVER=localhost;DATABASE=FileArchiver;Trusted_Connection=yes"
+table_name = "archive_log"
+
+# Each [[archive]] block defines one archiving task.
+# Multiple tasks can be defined.
+
+[[archive]]
+name = "app-logs"
+source = "C:\\Apps\\MyApp\\Logs"
+destination = "D:\\Archives\\AppLogs"
+file_mask = "*.log"
+max_age_days = 30
+retention_months = 12
+dry_run = false
+
+[[archive]]
+name = "reports"
+source = "C:\\Reports"
+destination = "D:\\Archives\\Reports"
+file_mask = "*.*"
+max_age_days = 60
+retention_months = 24
+dry_run = false
